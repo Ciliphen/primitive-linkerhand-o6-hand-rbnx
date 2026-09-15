@@ -1,5 +1,5 @@
 # LinkerHand O6 dexterous hand — primitive package (six-axis hand over Modbus
-# RTU / RS485, ROS-backed).
+# RTU / RS485).
 #
 # Implements the GLOBAL joint-level `robonix/primitive/hand/*` contracts, so no
 # capability .toml files are shipped here: `rbnx codegen` resolves these names
@@ -7,16 +7,24 @@
 # primitive-orbbec-camera resolves primitive/camera/*).
 #
 # Sibling package: syswonder/primitive-linkerbot-linker_hand_o6-hand-rbnx
-# implements the SAME contracts for the same hand over CAN, non-ROS. This one
-# differs in exactly two ways, both forced by the hardware/deployment:
+# implements the SAME six contracts for the same hand over CAN. The two are
+# interchangeable on atlas — same axis names, same axis order, same normalized
+# units, and both expose readback as the package-local `get_state` rpc (the
+# global `state_joint` is a topic_out over an IDL that would have to be vendored
+# as a buildable ROS package). The differences are the wire and the process:
 #
-#   1. TRANSPORT TO THE HAND: that package drives the O6 over CAN; this hand is
-#      wired to a USB-RS485 adapter and speaks Modbus RTU on /dev/ttyUSB0. The
-#      vendor SDK supports both; the wiring decides which you get.
-#   2. ROS BACKEND: that package ships no ROS, so it exposes state readback as a
-#      package-local `get_state` rpc and says so in its header. This deploy runs
-#      ROS 2 for the arm and camera, so we serve the real `state_joint`
-#      topic_out contract as well — a consumer gets a stream, not a poll.
+#   1. TRANSPORT: that package drives the O6 over SocketCAN (can_iface +
+#      baudrate config; it brings the interface up itself, with sudo). This hand
+#      is wired to a USB-RS485 adapter and speaks Modbus RTU on /dev/ttyUSB0,
+#      slave id 0x27/0x28 selected by hand_type. The vendor SDK supports both;
+#      the wiring decides which you get.
+#   2. SDK SOURCE: that package vendors the CAN SDK inside itself (self-
+#      contained build); this one loads the repo's submodule checkout via
+#      `sdk_path`.
+#   3. NEITHER RUNS ROS: both are plain processes serving gRPC. (scripts/start.sh
+#      sources /opt/ros for the environment, but the hand code never imports
+#      rclpy.) State is read on demand by `get_state`, so there is no publisher
+#      and no rate to configure.
 #
 # Contract semantics (see capabilities/primitive/hand/*.v1.toml globally):
 #   位置   0 = 张开 / 1 = 握紧      ← the O6 firmware is INVERTED vs this
