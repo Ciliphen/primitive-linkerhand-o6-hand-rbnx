@@ -1,4 +1,4 @@
-# primitive-linkerhand-o6-rbnx
+# primitive-piper_with_linkerhand-hand-rbnx
 
 Robonix primitive for the **LinkerHand O6 six-axis dexterous hand over Modbus
 RTU (RS485)**. Implements the global joint-level `robonix/primitive/hand/*`
