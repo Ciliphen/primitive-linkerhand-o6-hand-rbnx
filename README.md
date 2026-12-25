@@ -1,3 +1,15 @@
+> [!IMPORTANT]
+> **Archived / Migrated to Monorepo**: This repository has been migrated into [`syswonder/robonix`](https://github.com/syswonder/robonix/tree/dev) (`dev` branch) and is frozen for archival. All future development, bug fixes, and issues are tracked in the monorepo.
+>
+> - **New location**: [`primitives/hand/linker_o6/`](https://github.com/syswonder/robonix/tree/dev/primitives/hand/linker_o6/)
+> - **Merged PR(s)**: [#476](https://github.com/syswonder/robonix/pull/476) (`134b2a8656`)
+> - **Last standalone version**: `main` @ `f5e18bf5a0`
+> - **Notes**: Unified with the CAN and JAKA RS-485 LinkerHand O6 drivers into a single shared primitive (`primitives/hand/linker_o6/`).
+>
+> **How to switch**:
+> 1. Clone or pull `syswonder/robonix` (`dev` branch) and export `ROBONIX_SOURCE_PATH="$(pwd -P)"`.
+> 2. In your `robonix_manifest.yaml`, replace the `url`/`branch` entry for this repository with `path: ${ROBONIX_SOURCE_PATH}/primitives/hand/linker_o6`.
+
 # primitive-piper_with_linkerhand-hand-rbnx
 
 Robonix primitive for the **LinkerHand O6 six-axis dexterous hand over Modbus
